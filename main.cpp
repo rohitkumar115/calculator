@@ -1,15 +1,31 @@
-#include <iostream>
 #include "calculator.hpp"
-using namespace std;
+#include <cmath>
+#include <iostream>
 
 int main()
 {
-	Calculator c1(20, 10);
-	cout<< "Addition: " <<c1.add() << endl;
-	cout<<"Subtraction: "<<c1.subtract() <<endl;
-	cout<<"Mutiplication: "<<c1.multiply()<<endl;
-	cout<<"Division: "<<c1.divide()<<endl;
+    double a, b;
+    std::cout << "Enter two numbers: ";
+    if (!(std::cin >> a >> b) || !std::isfinite(a) || !std::isfinite(b))
+    {
+        std::cerr << "Error: Enter two finite numbers.\n";
+        return 1;
+    }
 
-	return 0;
+    const Calculator calc(a, b);
+    std::cout << "Addition: " << calc.add() << '\n'
+              << "Subtraction: " << calc.subtract() << '\n'
+              << "Multiplication: " << calc.multiply() << '\n';
 
+    try
+    {
+        const double quotient = calc.divide();
+        std::cout << "Division: " << quotient << '\n';
+    }
+    catch (const char* message)
+    {
+        std::cerr << message << '\n';
+        return 1;
+    }
+    return 0;
 }
